@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "start": "expo start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "layers": "depcruise --config .dependency-cruiser.cjs .",
+    "doctor": "expo-doctor",
+    "test": "jest",
+    "bundle:android": "expo export --platform android --output-dir dist/android",
+    "bundle:ios": "expo export --platform ios --output-dir dist/ios"
+  }
+}

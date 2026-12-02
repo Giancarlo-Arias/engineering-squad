@@ -1,0 +1,3 @@
+# Design and accessibility
+
+Inspect existing design tokens and reference screens before changes. Use semantic headings, links and buttons; inputs have labels and actionable errors; visible keyboard focus, contrast, reduced motion and responsive layouts are mandatory. Preserve typography and spacing hierarchy and use shared components; avoid generic cards and gradients without design rationale. Reserve image dimensions, use appropriate Next image/font tools and keep animations scoped. Test mobile and desktop and inspect actual browser output. External design skills can be proposed through find-skill (Emil, Taste, Impeccable or similar after verifying source and compatibility); no silent installs.

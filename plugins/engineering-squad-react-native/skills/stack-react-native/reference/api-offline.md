@@ -1,0 +1,3 @@
+# API and offline
+
+Keep one typed client adapter with configured base URL, timeout, AbortSignal and normalized errors. Parse standard envelope for compatible backend APIs, not arbitrary third-party responses. UI calls use cases and renders pending, empty, offline and error states. Do not retry non-idempotent writes without keys and documented server behavior; no infinite retry. Offline persistence is opt-in, scoped per identity, and requires replay/conflict/deletion policy. Do not display queued writes as confirmed. Validate payloads at the service boundary. No database/admin secrets on device.

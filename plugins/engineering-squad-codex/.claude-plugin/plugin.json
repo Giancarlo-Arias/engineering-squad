@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineering-squad-codex",
+  "displayName": "Engineering Squad · Codex",
+  "version": "1.0.0",
+  "description": "Optional: use OpenAI Codex CLI as a second executor and as a second-opinion reviewer. Claude always verifies Codex's work against the engineering-squad standard.",
+  "author": {
+    "name": "Giancarlo Arias"
+  },
+  "license": "MIT",
+  "keywords": ["codex", "review", "second-opinion"],
+  "dependencies": ["engineering-squad"]
+}

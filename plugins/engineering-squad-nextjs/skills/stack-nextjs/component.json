@@ -1,0 +1,118 @@
+{
+  "stack": "nextjs",
+  "agent": "engineering-squad-nextjs:fullstack-nextjs",
+  "defaultPath": "web",
+  "detect": [
+    "next.config.js",
+    "next.config.mjs",
+    "next.config.ts"
+  ],
+  "component": {
+    "setup": "npm ci",
+    "checks": [
+      {
+        "name": "types",
+        "run": "npm run typecheck"
+      },
+      {
+        "name": "lint",
+        "run": "npm run lint"
+      },
+      {
+        "name": "layers",
+        "run": "npm run layers"
+      },
+      {
+        "name": "test",
+        "run": "npm run test -- --run"
+      },
+      {
+        "name": "build",
+        "run": "npm run build"
+      }
+    ],
+    "format": [
+      {
+        "glob": "**/*.{ts,tsx,js,jsx,css,json}",
+        "run": [
+          "node",
+          "node_modules/prettier/bin/prettier.cjs",
+          "--write",
+          "--log-level",
+          "warn",
+          "{file}"
+        ]
+      }
+    ],
+    "lint": [
+      {
+        "glob": "**/*.{ts,tsx}",
+        "run": [
+          "node",
+          "node_modules/eslint_d/bin/eslint_d.js",
+          "--no-warn-ignored",
+          "{file}"
+        ],
+        "fallback": [
+          "node",
+          "node_modules/eslint/bin/eslint.js",
+          "--no-warn-ignored",
+          "{file}"
+        ]
+      }
+    ],
+    "start": {
+      "run": "npm run dev",
+      "port": 3000,
+      "health": "http://localhost:3000/"
+    },
+    "audit": "npm audit --omit=dev"
+  },
+  "forbidden": [
+    {
+      "glob": "**/*.{ts,tsx,js,jsx,mjs,cjs}",
+      "pattern": "\\bNEXT_PUBLIC_[A-Z0-9_]*(?:SECRET|PASSWORD|PRIVATE_KEY|API_KEY|ACCESS_TOKEN|REFRESH_TOKEN)\\b",
+      "message": "Secret-looking NEXT_PUBLIC_ variable; browser bundles are public.",
+      "tests": true
+    },
+    {
+      "glob": "**/next.config.{js,mjs,ts}",
+      "pattern": "\\bignoreBuildErrors\\s*:\\s*true",
+      "message": "Do not bypass TypeScript errors in a Next.js build.",
+      "tests": true
+    },
+    {
+      "glob": "**/*.{ts,tsx,js,jsx}",
+      "pattern": "\\b(?:localStorage|sessionStorage)\\.setItem\\([^)]*(?:[Tt]oken|TOKEN|[Jj][Ww][Tt])",
+      "message": "Do not persist session tokens in web storage; keep session credentials in secure cookies/server storage.",
+      "tests": false
+    }
+  ],
+  "protectedPaths": [],
+  "recommendedSkills": [
+    {
+      "source": "vercel-labs/agent-skills",
+      "skill": "vercel-react-best-practices",
+      "why": "React and Next.js rendering and performance guidance.",
+      "conflicts": "Match the installed Next.js version; never cache private user data or add dependencies without approval."
+    },
+    {
+      "source": "anthropics/skills",
+      "skill": "frontend-design",
+      "why": "Visual direction and coherent web interfaces.",
+      "conflicts": "Respect existing tokens, accessibility and project constraints."
+    },
+    {
+      "source": "vercel-labs/agent-skills",
+      "skill": "web-design-guidelines",
+      "why": "Review accessibility and web UX.",
+      "conflicts": "Advisory; the stack and project rules take precedence."
+    },
+    {
+      "source": "anthropics/skills",
+      "skill": "webapp-testing",
+      "why": "Browser verification for App Router pages and journeys.",
+      "conflicts": "No live credentials or production data in tests."
+    }
+  ]
+}

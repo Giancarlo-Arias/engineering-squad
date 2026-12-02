@@ -1,0 +1,3 @@
+# Mobile architecture
+
+Keep Expo Router app/ or src/app/ route files as thin navigation wrappers. Feature files live outside the router under src/features/<feature> (or existing equivalent): domain = pure models and ports, application = use cases, infrastructure = API/storage/native adapters, ui = screens, hooks and components. Put reusable tokens, controls and platform adapters in src/shared. Domain never imports React, Expo, native modules or I/O. Composition roots wire dependencies. Route/UI may use application or public DTOs, not infrastructure directly. Use dependency-cruiser to enforce layer rules and adapt paths for existing apps. Never rewrite a bare native project into Expo without consent.

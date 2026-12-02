@@ -1,0 +1,3 @@
+# Navigation and lifecycle
+
+Follow the installed Expo Router version, with typed routes when configured. Validate route/deep-link inputs; distinguish navigation guards from backend authorization. Use a session loading gate to prevent flashes of private screens and handle logout/back navigation. Respect Android back and iOS gestures. Handle app foreground/background, cancelled requests, keyboard and safe areas. Use AppState or focus effects only when needed and clean up listeners. Verify native modules against Expo SDK and use a development build if Expo Go cannot load them. No native regeneration or prebuild --clean without approval.

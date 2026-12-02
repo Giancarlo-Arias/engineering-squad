@@ -1,0 +1,123 @@
+{
+  "stack": "react-native",
+  "agent": "engineering-squad-react-native:mobile-react-native",
+  "defaultPath": "mobile",
+  "detect": [
+    "app.json",
+    "app.config.js",
+    "app.config.ts",
+    "metro.config.js"
+  ],
+  "component": {
+    "setup": "npm ci",
+    "checks": [
+      {
+        "name": "types",
+        "run": "npm run typecheck"
+      },
+      {
+        "name": "lint",
+        "run": "npm run lint"
+      },
+      {
+        "name": "layers",
+        "run": "npm run layers"
+      },
+      {
+        "name": "doctor",
+        "run": "npm run doctor"
+      },
+      {
+        "name": "test",
+        "run": "npm run test -- --runInBand"
+      },
+      {
+        "name": "bundle-android",
+        "run": "npm run bundle:android"
+      },
+      {
+        "name": "bundle-ios",
+        "run": "npm run bundle:ios"
+      }
+    ],
+    "format": [
+      {
+        "glob": "**/*.{ts,tsx,js,jsx,css,json}",
+        "run": [
+          "node",
+          "node_modules/prettier/bin/prettier.cjs",
+          "--write",
+          "--log-level",
+          "warn",
+          "{file}"
+        ]
+      }
+    ],
+    "lint": [
+      {
+        "glob": "**/*.{ts,tsx}",
+        "run": [
+          "node",
+          "node_modules/eslint_d/bin/eslint_d.js",
+          "--no-warn-ignored",
+          "{file}"
+        ],
+        "fallback": [
+          "node",
+          "node_modules/eslint/bin/eslint.js",
+          "--no-warn-ignored",
+          "{file}"
+        ]
+      }
+    ],
+    "start": {
+      "run": "npm run start -- --localhost --port 8081",
+      "port": 8081,
+      "health": "http://localhost:8081/status"
+    },
+    "audit": "npm audit --omit=dev"
+  },
+  "forbidden": [
+    {
+      "glob": "**/*.{ts,tsx,js,jsx}",
+      "pattern": "\\bEXPO_PUBLIC_[A-Z0-9_]*(?:SECRET|PASSWORD|PRIVATE_KEY|API_KEY|ACCESS_TOKEN|REFRESH_TOKEN)\\b",
+      "message": "EXPO_PUBLIC_ values are bundled into the app; never put credentials there.",
+      "tests": true
+    },
+    {
+      "glob": "**/*.{ts,tsx,js,jsx}",
+      "pattern": "\\b(?:AsyncStorage|localStorage|sessionStorage)\\.setItem\\([^)]*(?:[Tt]oken|TOKEN|[Jj][Ww][Tt])",
+      "message": "Store native credentials with expo-secure-store; use AsyncStorage only for non-sensitive preferences.",
+      "tests": false
+    },
+    {
+      "glob": "**/*.{ts,tsx,js,jsx}",
+      "pattern": "\\b(?:dangerouslySetInnerHTML|window\\.alert|window\\.confirm)\\b",
+      "message": "Browser-only API is not portable to native; use native components and explicit platform adapters.",
+      "tests": false
+    },
+    {
+      "glob": "**/*.{ts,tsx,js,jsx}",
+      "pattern": "\\b(?:rejectUnauthorized\\s*:\\s*false|allowInsecureConnections\\s*:\\s*true)\\b",
+      "message": "Never disable transport verification in mobile apps.",
+      "tests": true
+    }
+  ],
+  "protectedPaths": [
+    "*.keystore",
+    "*.jks",
+    "*.p12",
+    "*.mobileprovision",
+    "credentials.json",
+    "GoogleService-Info.plist",
+    "google-services.json"
+  ],
+  "recommendedSkills": [
+    {
+      "source": "vercel-labs/agent-skills",
+      "skill": "vercel-react-best-practices",
+      "why": "Applicable React rendering and composition patterns.",
+      "conflicts": "Ignore web DOM, Next.js, server component and browser storage advice."
+    }
+  ]
+}

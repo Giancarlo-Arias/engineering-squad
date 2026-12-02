@@ -1,0 +1,3 @@
+# Auth and security
+
+Use expo-secure-store for necessary native session credentials; no AsyncStorage for passwords or tokens. Access tokens in memory where feasible. Serialize refresh attempts, stop on failed refresh and clear private state at logout. For OAuth use the approved provider and system browser with PKCE, validate state and redirect URI, never embed a client secret. EXPO_PUBLIC_ is public. Require backend authorization on every request; route guards are UX only. Request platform permissions only in context and handle denied/revoked state. Do not disable TLS checks, log secrets or commit signing files. SecureStore persistence/biometric behavior must be checked on device. https://docs.expo.dev/versions/latest/sdk/securestore/

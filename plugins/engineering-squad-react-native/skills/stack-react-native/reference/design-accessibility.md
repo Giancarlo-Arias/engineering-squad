@@ -1,0 +1,3 @@
+# Native UI and accessibility
+
+Use native controls and platform-appropriate layout, safe areas, keyboard handling, dynamic text and screen reader semantics. Touch targets follow platform guidance (at least 44pt iOS and 48dp Android when feasible). Use accessibilityRole, accessibilityLabel and accessibilityState; do not make decorative content focusable. Respect reduce-motion, dark mode and tokenized theme. Use FlatList/SectionList for long lists and stable IDs. Verify gesture conflicts, back behavior, orientation and both platforms. Prefer native platform conventions over copying browser layouts. Recommend mobile-specific design skills only after source and compatibility review with find-skill.

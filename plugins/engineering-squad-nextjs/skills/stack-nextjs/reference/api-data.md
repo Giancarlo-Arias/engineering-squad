@@ -1,0 +1,3 @@
+# API and data
+
+Use the profile's backend contract or an explicit owned HTTP API with status/message/data/errors/meta. Validate query/body/params at the boundary, apply service authorization and map domain errors centrally. Server Actions validate FormData and authorization on every call and return typed safe UI results, not raw exception objects. Server-side data access uses typed ports, parameterized queries and transactions for multi-write operations. No ORM change without approval. External fetch uses timeouts, cancellation where available, bounded retries for safe requests and explicit cache policy. Pagination and filtering run at the data source. Never execute SQL or migrations; hand off numbered scripts. Build/test use fixtures, not live credentials.

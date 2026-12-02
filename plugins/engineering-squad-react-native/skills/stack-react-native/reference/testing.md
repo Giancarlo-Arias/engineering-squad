@@ -1,0 +1,3 @@
+# Mobile testing
+
+Use jest-expo matching Expo SDK and compatible React Native Testing Library. Place tests outside app/; use roles, labels and user events rather than snapshots alone. Mock storage/network/native boundaries and verify loading, offline, permission denial, auth and navigation behavior. Test regressions and ensure no skipped tests. Native end-to-end requires a real device/emulator or Maestro configured with a test build. Browser Playwright tests only an explicit web target. Expo Doctor and Metro exports check configuration/bundling, not device behavior or native binaries. https://docs.expo.dev/develop/unit-testing/

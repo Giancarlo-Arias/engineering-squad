@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineering-squad-nextjs",
+  "displayName": "Engineering Squad — Next.js",
+  "version": "1.0.0",
+  "description": "Next.js App Router and TypeScript full-stack web engineering; specialist agent, feature workflow, architecture and security standards, CI and deployment guidance.",
+  "author": {
+    "name": "Giancarlo Arias"
+  },
+  "license": "MIT",
+  "keywords": [
+    "nextjs",
+    "react",
+    "typescript",
+    "app-router",
+    "fullstack",
+    "testing"
+  ],
+  "dependencies": [
+    "engineering-squad"
+  ]
+}

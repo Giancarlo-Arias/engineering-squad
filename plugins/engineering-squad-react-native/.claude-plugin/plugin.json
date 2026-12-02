@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineering-squad-react-native",
+  "displayName": "Engineering Squad — React Native + Expo",
+  "version": "1.0.0",
+  "description": "React Native with Expo Router, TypeScript and native mobile engineering; specialist agent, feature workflow, architecture and security standards, CI and deployment guidance.",
+  "author": {
+    "name": "Giancarlo Arias"
+  },
+  "license": "MIT",
+  "keywords": [
+    "react-native",
+    "expo",
+    "expo-router",
+    "typescript",
+    "mobile",
+    "testing"
+  ],
+  "dependencies": [
+    "engineering-squad"
+  ]
+}

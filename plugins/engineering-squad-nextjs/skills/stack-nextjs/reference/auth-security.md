@@ -1,0 +1,3 @@
+# Auth and security
+
+Use a server-only session/DAL helper; validate identity and permissions at every sensitive read/action/handler and scope resource IDs to the authenticated tenant. Middleware/proxy may redirect but is not the authorization boundary. Use an established auth provider if approved. Cookies should be HttpOnly, Secure in production, scoped and SameSite appropriate; protect cross-origin mutations and validate redirect targets. Keep NEXT_PUBLIC_ values public and pass minimal DTOs across RSC boundaries. Sanitize untrusted HTML or render text. No secrets in logging, static metadata, client source maps or serialization. Test unauthenticated, forbidden and cross-tenant access. Official version-matched reference: https://nextjs.org/docs/app/guides/data-security
