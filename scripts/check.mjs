@@ -144,6 +144,14 @@ for (const entry of marketplace.plugins) {
   if (!plugin.version) fail(manifest, "missing version");
 }
 
+// Reject deprecated plugin-level default agent selection.
+for (const entry of marketplace.plugins) {
+  const settings = join(ROOT, entry.source, "settings.json");
+  if (existsSync(settings) && Object.hasOwn(JSON.parse(readFileSync(settings, "utf8")), "agent")) fail(settings, "deprecated plugin-level agent default");
+}
+const adoptionSettings = join(ROOT, "plugins/engineering-squad/skills/adopt/templates/settings.project.json");
+if (JSON.parse(readFileSync(adoptionSettings, "utf8")).agent !== "engineering-squad:orchestrator") fail(adoptionSettings, "missing namespaced project orchestrator default");
+
 // 5. YAML (best effort)
 const yamlFiles = files.filter((f) => /\.ya?ml$/.test(f));
 const yamlCheck = spawnSync(

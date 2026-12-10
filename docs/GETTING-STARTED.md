@@ -27,8 +27,9 @@
    ```
    No pack for your language (Go, Rust, PHP, Ruby, Kotlin…)? The core works anyway with the
    `developer` agent and the language-agnostic standard.
-4. Restart Claude Code in your project. The first message should show the engineering-squad session
-   context (branch, profile status).
+4. From your project directory, start `claude --agent engineering-squad:orchestrator`. The first message should show the session context.
+
+Start the orchestrator with `claude --agent engineering-squad:orchestrator` from the project directory. During adoption, approve the namespaced `"agent": "engineering-squad:orchestrator"` in `.claude/settings.json` (shared) or `.claude/settings.local.json` (personal) to start future sessions with plain `claude`. Existing projects should merge this key without replacing other settings. The plugin no longer selects a default agent.
 
 ## 2. Adopt the standard in a project
 

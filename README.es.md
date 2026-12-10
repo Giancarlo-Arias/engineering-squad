@@ -87,7 +87,7 @@ repositorio, así que el agente no puede activárselas solo.
 ```bash
 export ENGINEERING_SQUAD_UNATTENDED=1
 export ENGINEERING_SQUAD_AGENT_BRANCH_PREFIX=agent/   # opcional, es el valor por defecto
-claude -p "/engineering-squad:ticket #42"
+claude --agent engineering-squad:orchestrator -p "/engineering-squad:ticket #42"
 ```
 
 - Todo lo que pedía confirmación (merge/rebase, SQL, migraciones, instalaciones forzadas) pasa
@@ -113,6 +113,8 @@ Requisitos: Claude Code, Node.js ≥ 18 (hooks) y git. Opcionales: `gh`, Docker.
 /plugin install engineering-squad-nextjs@engineering-squad
 /plugin install engineering-squad-react-native@engineering-squad
 ```
+
+Iniciá el orquestador con `claude --agent engineering-squad:orchestrator` desde el proyecto. Durante la adopción, aprobá `"agent": "engineering-squad:orchestrator"` en `.claude/settings.json` (compartido) o `.claude/settings.local.json` (personal) para iniciar futuras sesiones con `claude`. En proyectos existentes, incorporá solo esa clave sin reemplazar otros ajustes. El plugin ya no selecciona un agente por defecto.
 
 Y en tu proyecto:
 

@@ -3,6 +3,10 @@
 All notable changes to engineering-squad are documented here. Versions follow semantic versioning; every
 plugin's `plugin.json` carries its own version.
 
+## 1.3.1
+- Remove deprecated plugin-level default agent; use namespaced project/local settings or the CLI flag.
+- Preserve existing agent preferences and add regression validation.
+
 ## Unreleased — repository
 
 ### Core 1.3.0 and new optional packs

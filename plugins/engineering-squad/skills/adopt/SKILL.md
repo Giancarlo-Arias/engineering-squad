@@ -88,7 +88,8 @@ Propose, show and write after OK (adapting placeholders to the profile):
 - `.gitignore` entries from `templates/gitignore.txt` that are missing.
 - Never overwrite an existing file without showing the diff and getting OK.
 
-## 5. Permissions for this repo ✋
+## 5. Project orchestrator and permissions ✋
+- Offer explicit selection of `agent: "engineering-squad:orchestrator"` in project `.claude/settings.json` or personal `.claude/settings.local.json`, independently of permission approval. Preserve a different existing agent unless the user explicitly approves replacing it. Omit the template's agent key unless the shared selection is approved. If declined, start sessions with `claude --agent engineering-squad:orchestrator`. Restart after saving; never change global user settings.
 Plugins can't ship permission rules. Offer to merge `templates/settings.project.json` into
 `.claude/settings.json` (shared) — allow the read-only and check commands, ask before commits and
 installs, deny pushes and secret files. Show the merged result; never remove existing rules.
