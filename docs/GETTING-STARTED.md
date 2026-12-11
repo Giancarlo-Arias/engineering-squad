@@ -31,6 +31,8 @@
 
 Start the orchestrator with `claude --agent engineering-squad:orchestrator` from the project directory. During adoption, approve the namespaced `"agent": "engineering-squad:orchestrator"` in `.claude/settings.json` (shared) or `.claude/settings.local.json` (personal) to start future sessions with plain `claude`. Existing projects should merge this key without replacing other settings. The plugin no longer selects a default agent.
 
+For new JavaScript/TypeScript projects, the default is pnpm. Pin the exact compatible version in `packageManager`, commit `pnpm-lock.yaml`, and use the same commands in local checks and CI. Existing projects keep their package manager unless migration is explicitly approved.
+
 ## 2. Adopt the standard in a project
 
 ```text

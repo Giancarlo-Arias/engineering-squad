@@ -9,7 +9,7 @@ and propose fixes.
 
 1. **Tools:** `node --version` (≥ 18, hooks need it), `git --version`, `gh --version` +
    `gh auth status` (optional), and the tools each component needs (first word of its `setup` and
-   `checks` commands: `uv`, `npm`, `dotnet`, `./mvnw`/`java`, `go`, `cargo`…).
+   `checks` commands: `uv`, `pnpm` (or the existing package manager), `dotnet`, `./mvnw`/`java`, `go`, `cargo`…).
 2. **Hooks:** confirm the session-context information appeared at session start. Then run the
    guard hook on a harmless and a forbidden sample by piping JSON to it:
    `echo '{"tool_name":"Bash","tool_input":{"command":"git push"}}' | ENGINEERING_SQUAD_METRICS=off node "${CLAUDE_PLUGIN_ROOT}/hooks/scripts/guard.mjs"`

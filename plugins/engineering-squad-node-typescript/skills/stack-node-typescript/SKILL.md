@@ -21,7 +21,7 @@ profile wins over any rule here.
 - **Language:** TypeScript `strict` + `noUncheckedIndexedAccess` + `noImplicitOverride`
   (+ `exactOptionalPropertyTypes` when the profile enables it). ESM only: `"type": "module"`,
   `module`/`moduleResolution` `NodeNext`, relative imports end in `.js`. No `require` in `src/`.
-- **Package manager:** npm. `package-lock.json` is committed; installs are `npm ci`. New
+- **Package manager:** pnpm by default; pin an exact `packageManager` version. Preserve existing package managers unless migration is approved. `pnpm-lock.yaml` is committed; installs are `pnpm install --frozen-lockfile`. New
   dependencies only after the user confirms (say which package, why, and its weekly downloads).
 - **Stack:** Fastify (current major) + `fastify-type-provider-zod` + Zod, `pg` (node-postgres)
   or Kysely, `jose` (JWT), `argon2` (or `bcrypt`, cost ≥ 12), pino (Fastify's logger),
@@ -30,7 +30,7 @@ profile wins over any rule here.
 - **Prohibited unless the profile declares it:** ORMs (Prisma, TypeORM, Sequelize, MikroORM,
   Drizzle ORM); Express / NestJS / Koa / Hapi (mapping in `reference/express-nest-mapping.md`);
   `jsonwebtoken` (use `jose`); Joi / Yup / class-validator (Zod only); `dotenv` imports (dev
-  uses `node --env-file`); Mongoose/MongoDB; yarn/pnpm; DDD tactical patterns
+  uses `node --env-file`); Mongoose/MongoDB; unapproved package-manager migrations; DDD tactical patterns
   (Entity/ValueObject/Aggregate base classes); module-level mutable state and home-made
   singletons (no `export const db = new Pool()`; everything is created in the composition root).
 - Library APIs change between majors: confirm Fastify, Zod, Kysely, jose and Vitest APIs against
@@ -48,7 +48,7 @@ profile wins over any rule here.
 - `src/main.ts` is the only entry point and the only file that reads `process.env`:
   `parseConfig(process.env)` → `buildApp({ config })` → `listen` → graceful shutdown.
 - The dependency rule is enforced by **dependency-cruiser** (`.dependency-cruiser.cjs`,
-  `npm run lint:deps`, CI check `deps`); no circular imports. Breaking it breaks the build.
+  `pnpm run lint:deps`, CI check `deps`); no circular imports. Breaking it breaks the build.
 - Files `kebab-case` with a role suffix (`invoice-line.service.ts`); types/classes `PascalCase`;
   functions/variables `camelCase`; Zod schemas `<name>Schema`. One feature = one file per role.
 - Services are classes with constructor injection (repository interface, validator, `Logger`,
@@ -140,14 +140,14 @@ profile wins over any rule here.
 
 | Purpose | Command |
 |---|---|
-| Install | `npm ci` |
-| Types | `npm run typecheck` (`tsc --noEmit`, src + test) |
-| Lint + format check | `npm run lint` (`eslint . && prettier --check .`) |
-| Layers | `npm run lint:deps` (dependency-cruiser) |
-| Tests | `npm run test -- --run` (Vitest, single run) |
-| Build | `npm run build` (`tsc -p tsconfig.build.json` → `dist/`) |
-| Dev server | `npm run dev` (port 3000, `GET /health`) |
-| Audit | `npm audit --omit=dev` |
+| Install | `pnpm install --frozen-lockfile` |
+| Types | `pnpm run typecheck` (`tsc --noEmit`, src + test) |
+| Lint + format check | `pnpm run lint` (`eslint . && prettier --check .`) |
+| Layers | `pnpm run lint:deps` (dependency-cruiser) |
+| Tests | `pnpm run test --run` (Vitest, single run) |
+| Build | `pnpm run build` (`tsc -p tsconfig.build.json` → `dist/`) |
+| Dev server | `pnpm run dev` (port 3000, `GET /health`) |
+| Audit | `pnpm audit --prod` |
 
 The format hook runs Prettier and ESLint on every file you edit: fix what it reports right away.
 Before handing off, run every check above in the component folder and report the real output.

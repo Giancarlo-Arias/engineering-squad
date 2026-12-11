@@ -1,36 +1,30 @@
 # syntax=docker/dockerfile:1
-# Production image for a engineering-squad node-typescript backend.
-# Keep NODE_VERSION equal to .nvmrc (the LTS line pinned by the project).
+# Production image for a standalone engineering-squad node-typescript backend.
+# Keep NODE_VERSION equal to .nvmrc. Adapt for workspaces before use.
 ARG NODE_VERSION=24
-
-# ---- build: install all deps from the lockfile and compile TypeScript ----
-FROM node:${NODE_VERSION}-slim AS build
+FROM node:${NODE_VERSION}-slim AS base
 WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --ignore-scripts
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml* ./
+# Bootstrap exact pnpm from packageManager (not app dependencies).
+RUN npm install -g "$(node -p 'require("./package.json").packageManager.split("+")[0]')"
+
+FROM base AS build
+RUN pnpm install --frozen-lockfile --ignore-scripts
 COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
-RUN npm run build
+RUN pnpm run build
 
-# ---- deps: production dependencies only ----
-FROM node:${NODE_VERSION}-slim AS deps
-WORKDIR /app
+FROM base AS deps
 ENV NODE_ENV=production
-COPY package.json package-lock.json ./
-# Native modules (argon2) need their install scripts; nothing else runs at install time.
-RUN npm ci --omit=dev && npm cache clean --force
+# Review pnpm build-script allowlist in the project's configuration for native modules.
+RUN pnpm install --prod --frozen-lockfile
 
-# ---- runtime: compiled code + prod deps, non-root, no npm in the start command ----
 FROM node:${NODE_VERSION}-slim AS runtime
 WORKDIR /app
-ENV NODE_ENV=production \
-    HOST=0.0.0.0 \
-    PORT=3000
+ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist ./dist
 COPY --chown=node:node package.json ./
 USER node
 EXPOSE 3000
-# Platforms (Railway, Fly, Kubernetes…) probe GET /health; the app answers it with SELECT 1.
-# node directly (not npm start) so SIGTERM reaches the process and graceful shutdown runs.
 CMD ["node", "--enable-source-maps", "dist/main.js"]

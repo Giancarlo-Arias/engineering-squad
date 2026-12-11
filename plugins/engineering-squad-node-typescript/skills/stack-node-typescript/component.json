@@ -4,13 +4,13 @@
   "defaultPath": "backend",
   "detect": ["package.json", "tsconfig.json"],
   "component": {
-    "setup": "npm ci",
+    "setup": "pnpm install --frozen-lockfile",
     "checks": [
-      { "name": "typecheck", "run": "npm run typecheck" },
-      { "name": "lint", "run": "npm run lint" },
-      { "name": "deps", "run": "npm run lint:deps" },
-      { "name": "test", "run": "npm run test -- --run" },
-      { "name": "build", "run": "npm run build" }
+      { "name": "typecheck", "run": "pnpm run typecheck" },
+      { "name": "lint", "run": "pnpm run lint" },
+      { "name": "deps", "run": "pnpm run lint:deps" },
+      { "name": "test", "run": "pnpm run test --run" },
+      { "name": "build", "run": "pnpm run build" }
     ],
     "format": [
       { "glob": "**/*.{ts,mts,js,mjs,json}", "run": ["node", "node_modules/prettier/bin/prettier.cjs", "--write", "--log-level", "warn", "{file}"] }
@@ -23,11 +23,11 @@
       }
     ],
     "start": {
-      "run": "npm run dev",
+      "run": "pnpm run dev",
       "port": 3000,
       "health": "http://localhost:3000/health"
     },
-    "audit": "npm audit --omit=dev"
+    "audit": "pnpm audit --prod"
   },
   "forbidden": [
     {

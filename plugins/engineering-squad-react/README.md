@@ -1,7 +1,7 @@
 # engineering-squad-react
 
 Stack pack for [engineering-squad](../engineering-squad): the frontend standard for **React + TypeScript (strict) +
-Vite + Tailwind CSS v4 + react-router + axios**, with npm. It works with any engineering-squad backend pack
+Vite + Tailwind CSS v4 + react-router + axios**, with pnpm by default. It works with any engineering-squad backend pack
 (`python-fastapi`, `dotnet`, `node-typescript`, `java-spring`) because all of them return the same
 camelCase envelope `{ status, message, data, errors, meta }`.
 
@@ -39,7 +39,7 @@ copy the templates you choose.
 - **Testing:** Vitest + Testing Library; mandatory tests for the refresh interceptor
   (concurrent 401s), `tokenStore` and `AuthContext`.
 - **Tooling:** `tsc -b` in the build, ESLint flat config (typescript-eslint + react-hooks +
-  jsx-a11y) + Prettier, `npm audit --omit=dev`.
+  jsx-a11y) + Prettier, `pnpm audit --prod`.
 - **Guardrails:** stop-check patterns for axios outside `api.ts`, `../` imports, `fetch(`,
   hard-coded URLs, `dangerouslySetInnerHTML`, tokens in `localStorage`, secret-looking `VITE_*`
   variables, `@ts-expect-error`, disabled hook rules and native browser dialogs (on top of the
@@ -51,12 +51,12 @@ Added to `.claude/engineering-squad.json` by `/engineering-squad:adopt` (default
 
 | Field | Value |
 |---|---|
-| setup | `npm ci` |
-| checks | `npm run build` (tsc -b + vite build) → `npm run lint` (eslint + prettier --check) → `npm run test -- --run` |
+| setup | `pnpm install --frozen-lockfile` |
+| checks | `pnpm run build` (tsc -b + vite build) → `pnpm run lint` (eslint + prettier --check) → `pnpm run test --run` |
 | format hook | `node node_modules/prettier/bin/prettier.cjs --write {file}` (no npx: ~10x faster) |
 | lint hook | `eslint_d` (resident ESLint, ~0.2 s per file); falls back to `node node_modules/eslint/bin/eslint.js` if it is not installed |
-| start | `npm run dev` on port 5173 |
-| audit | `npm audit --omit=dev` |
+| start | `pnpm run dev` on port 5173 |
+| audit | `pnpm audit --prod` |
 
 ## Templates
 

@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "engineering-squad-react",
   "displayName": "Engineering Squad — React",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Stack pack: React + TypeScript strict + Vite + Tailwind v4 + react-router + axios frontend standard, a frontend-react implementer agent, feature scaffolding, CI job and static-hosting templates. Works with any engineering-squad backend pack.",
   "author": {
     "name": "Giancarlo Arias"

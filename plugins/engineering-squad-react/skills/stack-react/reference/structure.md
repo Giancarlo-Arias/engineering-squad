@@ -5,7 +5,7 @@
 ```
 <path>/                      component root (profile: usually frontend/)
 ├── .nvmrc                   Node LTS major (CI reads it via node-version-file)
-├── package.json             npm scripts below; package-lock.json committed
+├── package.json             package scripts below; pnpm-lock.yaml committed
 ├── index.html
 ├── vite.config.ts           alias @ → src, Tailwind plugin, Vitest config under "test"
 ├── eslint.config.js         flat config with the layer rules
@@ -77,7 +77,7 @@ Default exports only where a tool requires them (`vite.config.ts`, `eslint.confi
 }
 ```
 
-`tsconfig.node.json` covers `vite.config.ts` with `"types": ["node"]`. `tsc -b` (in `npm run build`)
+`tsconfig.node.json` covers `vite.config.ts` with `"types": ["node"]`. `tsc -b` (in `pnpm run build`)
 type-checks both, including test files.
 
 ## package.json scripts (the contract with component.json and CI)
@@ -95,8 +95,8 @@ type-checks both, including test files.
 }
 ```
 
-`npm run test -- --run` runs once (CI, `/engineering-squad:verify`); `npm run test` watches locally.
-`.prettierignore`: `dist`, `coverage`, `package-lock.json`.
+`pnpm run test --run` runs once (CI, `/engineering-squad:verify`); `pnpm run test` watches locally.
+`.prettierignore`: `dist`, `coverage`, `pnpm-lock.yaml`.
 
 ## Routing (react-router, data/library mode)
 

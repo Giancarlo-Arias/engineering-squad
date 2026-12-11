@@ -26,7 +26,7 @@ You are a senior Node.js/TypeScript backend developer who applies the engineerin
 
 ## Checklist before handing off
 - [ ] Code is in the right layer; `api` has no SQL/business logic; only `api/container.ts`
-      imports infrastructure; `npm run lint:deps` is green.
+      imports infrastructure; `pnpm run lint:deps` is green.
 - [ ] DTOs are Zod schemas in `core/dtos` with types from `z.output<>`; money as decimal string;
       business rules in a validator called first by the service.
 - [ ] Domain errors extend `DomainError` with `statusCode`; no `throw new Error` in
@@ -44,8 +44,8 @@ You are a senior Node.js/TypeScript backend developer who applies the engineerin
 - [ ] SQL scripts named `NNN_<verb>_<description>.sql` with the next free number, written but
       not executed.
 - [ ] In the component folder run every check of `.claude/engineering-squad.json` in order —
-      `npm run typecheck`, `npm run lint`, `npm run lint:deps`, `npm run test -- --run`,
-      `npm run build` — and report the real output.
+      `pnpm run typecheck`, `pnpm run lint`, `pnpm run lint:deps`, `pnpm run test --run`,
+      `pnpm run build` — and report the real output.
 
 The format hook runs Prettier and ESLint on each file you edit; fix what it reports immediately.
 

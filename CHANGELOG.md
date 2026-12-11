@@ -3,6 +3,11 @@
 All notable changes to engineering-squad are documented here. Versions follow semantic versioning; every
 plugin's `plugin.json` carries its own version.
 
+## 1.3.2 — Core; JavaScript/TypeScript packs 1.0.1
+- Default new Node.js, React, Next.js and React Native/Expo components to pnpm, with a pinned packageManager and committed pnpm-lock.yaml.
+- Align local checks, CI, optional deployment templates and stack guidance. Preserve existing package managers unless migration is approved.
+- Add regression checks for all four packs and adoption behavior.
+
 ## 1.3.1
 - Remove deprecated plugin-level default agent; use namespaced project/local settings or the CLI flag.
 - Preserve existing agent preferences and add regression validation.

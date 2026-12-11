@@ -9,35 +9,35 @@
     "metro.config.js"
   ],
   "component": {
-    "setup": "npm ci",
+    "setup": "pnpm install --frozen-lockfile",
     "checks": [
       {
         "name": "types",
-        "run": "npm run typecheck"
+        "run": "pnpm run typecheck"
       },
       {
         "name": "lint",
-        "run": "npm run lint"
+        "run": "pnpm run lint"
       },
       {
         "name": "layers",
-        "run": "npm run layers"
+        "run": "pnpm run layers"
       },
       {
         "name": "doctor",
-        "run": "npm run doctor"
+        "run": "pnpm run doctor"
       },
       {
         "name": "test",
-        "run": "npm run test -- --runInBand"
+        "run": "pnpm run test --runInBand"
       },
       {
         "name": "bundle-android",
-        "run": "npm run bundle:android"
+        "run": "pnpm run bundle:android"
       },
       {
         "name": "bundle-ios",
-        "run": "npm run bundle:ios"
+        "run": "pnpm run bundle:ios"
       }
     ],
     "format": [
@@ -71,11 +71,11 @@
       }
     ],
     "start": {
-      "run": "npm run start -- --localhost --port 8081",
+      "run": "pnpm run start --localhost --port 8081",
       "port": 8081,
       "health": "http://localhost:8081/status"
     },
-    "audit": "npm audit --omit=dev"
+    "audit": "pnpm audit --prod"
   },
   "forbidden": [
     {

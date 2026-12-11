@@ -55,15 +55,15 @@ Read before touching config, auth, secrets, the Dockerfile or CI.
 
 ## Dependencies
 
-- New packages only after user confirmation. `npm audit --omit=dev` (component `audit`) before
-  deploys; `npm ci` everywhere (never `npm install` in CI/Docker).
+- New packages only after user confirmation. `pnpm audit --prod` (component `audit`) before
+  deploys; `pnpm install --frozen-lockfile` everywhere (never an unfrozen install in CI/Docker).
 - `@types/node` major = the Node major in `.nvmrc`.
 
 ## Docker (template `Dockerfile`)
 
-- Multi-stage on `node:<lts>-slim`: build stage `npm ci` + `tsc`; deps stage
-  `npm ci --omit=dev`; runtime copies `dist/` + prod `node_modules`, runs as `USER node`.
-- `CMD ["node", "--enable-source-maps", "dist/main.js"]` (not `npm start`, so SIGTERM reaches
+- Multi-stage on `node:<lts>-slim`: build stage `pnpm install --frozen-lockfile` + `tsc`; deps stage
+  `pnpm install --prod --frozen-lockfile`; runtime copies `dist/` + prod `node_modules`, runs as `USER node`.
+- `CMD ["node", "--enable-source-maps", "dist/main.js"]` (not `pnpm start`, so SIGTERM reaches
   Node and graceful shutdown runs). No `.env`, no secrets, no `tsx` in the image.
 - `.dockerignore` excludes `node_modules`, `dist`, `.env*` (except `.env.example`), `.git`,
   `.claude`, tests.

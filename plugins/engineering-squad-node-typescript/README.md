@@ -26,9 +26,9 @@ project: it detects the component, merges `skills/stack-node-typescript/componen
 ## What it enforces
 
 - Node.js LTS pinned in `.nvmrc` + `engines`; TypeScript strict (+ `noUncheckedIndexedAccess`);
-  ESM; npm with a committed lockfile and `npm ci`.
+  ESM; pnpm by default, with a committed `pnpm-lock.yaml`, exact `packageManager` version and `pnpm install --frozen-lockfile`.
 - Four layers in `src/` — `api`, `application`, `core`, `infrastructure` — with the dependency
-  rule checked by **dependency-cruiser** (`npm run lint:deps`, also in CI).
+  rule checked by **dependency-cruiser** (`pnpm run lint:deps`, also in CI).
 - Fastify + `fastify-type-provider-zod`: Zod at the edge, business rules in validators, the
   `{ status, message, data, errors, meta }` envelope, validation errors → 400 with a field map,
   domain errors carrying `statusCode`, one error handler, auth on by default, declarative
@@ -45,8 +45,8 @@ project: it detects the component, merges `skills/stack-node-typescript/componen
   outside infrastructure, `Authorization` header in routes/services, SQL concatenation in
   `.query()`, Kysely `sql.raw`/`sql.lit`.
 
-Checks (identical locally and in CI): `npm ci` → `npm run typecheck` → `npm run lint` →
-`npm run lint:deps` → `npm run test -- --run` → `npm run build`.
+Checks (identical locally and in CI): `pnpm install --frozen-lockfile` → `pnpm run typecheck` → `pnpm run lint` →
+`pnpm run lint:deps` → `pnpm run test --run` → `pnpm run build`.
 
 Express or NestJS projects: declare it in the project profile; the pack's
 `reference/express-nest-mapping.md` maps every rule.

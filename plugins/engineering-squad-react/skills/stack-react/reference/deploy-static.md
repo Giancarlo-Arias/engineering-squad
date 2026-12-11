@@ -1,6 +1,6 @@
 # Deploying the SPA as static files
 
-`npm run build` produces `dist/`: `index.html` plus hashed files under `dist/assets/`. Any static
+`pnpm run build` produces `dist/`: `index.html` plus hashed files under `dist/assets/`. Any static
 host works if it does four things:
 
 1. **SPA fallback:** unknown paths serve `index.html` (react-router handles them), but missing
@@ -18,7 +18,7 @@ unless the profile declares an exception.
 
 ## Vercel
 
-- Template: `${CLAUDE_SKILL_DIR}/templates/vercel.json` (framework `vite`, `npm ci`, rewrite to
+- Template: `${CLAUDE_SKILL_DIR}/templates/vercel.json` (framework `vite`, `pnpm install --frozen-lockfile`, rewrite to
   `/index.html` except `/assets/`, immutable assets, `no-cache` index, security headers).
 - Project settings: *Root Directory* = component path; Node version from `.nvmrc`/`engines`.
 - *Deployment Checks*: require the `ci-<name>` check so production waits for CI.
@@ -32,7 +32,7 @@ unless the profile declares an exception.
 
 ```toml
 [build]
-  command = "npm run build"
+  command = "pnpm run build"
   publish = "dist"
 
 [[redirects]]
@@ -96,7 +96,7 @@ server {
 (`add_header` inside a `location` replaces the server-level ones: repeat the security headers
 there if the location sets its own, or use an `include` snippet.) Enable gzip/brotli for
 `text/css`, `application/javascript`, `image/svg+xml`. HSTS goes on the TLS-terminating server.
-For a container: multi-stage Dockerfile (`node:<lts>` builds with `npm ci && npm run build`,
+For a container: multi-stage Dockerfile (`node:<lts>` builds with `pnpm install --frozen-lockfile && pnpm run build`,
 `nginx:stable-alpine` serves `dist/`), with `VITE_API_URL` passed as a build arg.
 
 ## IIS
@@ -151,7 +151,7 @@ If the app lives in a sub-path (`https://host/<app>/`), set `base: "/<app>/"` in
 
 ## Before a production deploy
 
-- CI green on the commit; `npm audit --omit=dev` reviewed.
+- CI green on the commit; `pnpm audit --prod` reviewed.
 - `VITE_API_URL` correct for the environment; backend CORS lists the frontend origin.
 - Deep link (e.g. `/customers/1`) reloads correctly; a missing `/assets/x.js` returns 404.
 - Response headers checked on the preview URL.

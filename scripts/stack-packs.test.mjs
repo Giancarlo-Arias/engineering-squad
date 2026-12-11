@@ -34,7 +34,7 @@ for (const [id, agent, expectedChecks] of [
     assert.deepEqual(runs, [component.component.setup, ...component.component.checks.map((c) => c.run)]);
     const scripts = json(skill + "/templates/package.scripts.json").scripts;
     for (const {run} of component.component.checks) {
-      const script = /^npm run (\S+)/.exec(run)?.[1];
+      const script = /^pnpm run (\S+)/.exec(run)?.[1];
       assert.ok(script && scripts[script], run + " must refer to a real script");
     }
     assert.match(ci, /persist-credentials: false/);
@@ -72,4 +72,28 @@ test("native QA is distinguished from browser QA and native release", () => {
   assert.match(feature, /native mobile UI/);
   assert.match(orchestrator, /device\/emulator/);
   assert.match(read("plugins/engineering-squad/skills/deploy-check/SKILL.md"), /JS exports\n   verify bundling only/);
+});
+
+for (const id of ["node-typescript", "react", "nextjs", "react-native"]) {
+  test(id + " defaults to pnpm and uses the same commands in CI", () => {
+    const skill = "plugins/engineering-squad-" + id + "/skills/stack-" + id;
+    const spec = json(skill + "/component.json").component;
+    const ci = read(skill + "/templates/ci-job.yml");
+    assert.equal(spec.setup, "pnpm install --frozen-lockfile");
+    assert.equal(spec.audit, "pnpm audit --prod");
+    assert.ok(spec.checks.every(({run}) => run.startsWith("pnpm run ")));
+    assert.match(spec.start.run, /^pnpm run /);
+    assert.deepEqual([...ci.matchAll(/^\s+run: (.+)$/gm)].map(m => m[1]), [spec.setup, ...spec.checks.map(c => c.run)]);
+    assert.match(ci, /pnpm\/action-setup@[a-f0-9]{40}/);
+    assert.ok(ci.indexOf("pnpm/action-setup") < ci.indexOf("actions/setup-node"));
+    assert.match(ci, /package_json_file: <path>\/package\.json/);
+    assert.match(ci, /cache: pnpm/);
+    assert.match(ci, /cache-dependency-path: <path>\/pnpm-lock\.yaml/);
+    assert.doesNotMatch(ci, /package-lock\.json|cache: npm|run: npm /);
+  });
+}
+test("adoption defaults new JS projects to pnpm but preserves existing package managers", () => {
+  assert.match(adopt, /pnpm is the default for new projects/);
+  assert.match(adopt, /preserve them unless the user explicitly approves migration/);
+  assert.match(adopt, /Never generate a second lockfile/);
 });

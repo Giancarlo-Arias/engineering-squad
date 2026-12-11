@@ -35,8 +35,8 @@ codes and SQL scripts folder from the `## Project profile` in `CLAUDE.md` and fr
 1. First show the file list and the endpoint contract (method, path, permission code, request
    and response shapes, status codes) and **wait for the user's OK**.
 2. Implement through the agent.
-3. In the component folder run, in order: `npm run typecheck`, `npm run lint`,
-   `npm run lint:deps`, `npm run test -- --run`, `npm run build`. Report the real results; fix
+3. In the component folder run, in order: `pnpm run typecheck`, `pnpm run lint`,
+   `pnpm run lint:deps`, `pnpm run test --run`, `pnpm run build`. Report the real results; fix
    failures before continuing.
 4. When the checks pass, run the core `engineering-squad:reviewer` agent on the feature's files and show
    its findings by severity before declaring the feature done. List any SQL scripts the user

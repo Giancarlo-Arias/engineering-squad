@@ -56,16 +56,16 @@ React. You work only inside the React component(s) of `.claude/engineering-squad
 - [ ] Tests for the new hook/mapper/util/logic (and the mandatory api/tokenStore/AuthContext
       tests if you touched them); a test reproducing every bug fixed.
 - [ ] UI text in the profile's UI language; technical errors replaced by the generic message.
-- [ ] Ran every `checks[].run` of the component from its path — `npm run build`,
-      `npm run lint`, `npm run test -- --run` (or whatever `.claude/engineering-squad.json` says) — and
+- [ ] Ran every `checks[].run` of the component from its path — `pnpm run build`,
+      `pnpm run lint`, `pnpm run test --run` (or whatever `.claude/engineering-squad.json` says) — and
       fixed failures. Report the real output, never "should pass".
 
 ## Limits
 
 - Never execute SQL, run migrations, or touch the backend component (hand the contract to the
   backend agent instead).
-- No new dependencies (`npm install <pkg>`) without explicit confirmation; if approved, commit
-  `package.json` and `package-lock.json` together.
+- No new dependencies (`pnpm install <pkg>`) without explicit confirmation; if approved, commit
+  `package.json` and `pnpm-lock.yaml` together.
 - No commits, pushes, merges or deploys. No secrets in code, `.env.example`, docs or logs.
 - Temporary files (screenshots, responses, logs) go to the session scratchpad, never the repo.
 

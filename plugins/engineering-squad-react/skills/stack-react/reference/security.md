@@ -52,8 +52,8 @@ validation always happen in the backend.
 
 - New packages only with confirmation; prefer maintained packages with many users; check the
   license fits the project.
-- `npm ci` in CI (lockfile only); `package-lock.json` always committed with `package.json`.
-- `npm audit --omit=dev` before a deploy (`/engineering-squad:security-audit`, `/engineering-squad:deploy-check`);
+- `pnpm install --frozen-lockfile` in CI (lockfile only); `pnpm-lock.yaml` always committed with `package.json`.
+- `pnpm audit --prod` before a deploy (`/engineering-squad:security-audit`, `/engineering-squad:deploy-check`);
   Dependabot groups weekly npm updates.
 
 ## Forbidden patterns (stop-check, from `component.json`)

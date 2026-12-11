@@ -4,11 +4,11 @@
   "defaultPath": "frontend",
   "detect": ["vite.config.ts", "vite.config.mts", "vite.config.js", "vite.config.mjs"],
   "component": {
-    "setup": "npm ci",
+    "setup": "pnpm install --frozen-lockfile",
     "checks": [
-      { "name": "build", "run": "npm run build" },
-      { "name": "lint", "run": "npm run lint" },
-      { "name": "test", "run": "npm run test -- --run" }
+      { "name": "build", "run": "pnpm run build" },
+      { "name": "lint", "run": "pnpm run lint" },
+      { "name": "test", "run": "pnpm run test --run" }
     ],
     "format": [
       { "glob": "**/*.{ts,tsx,js,jsx,css,json}", "run": ["node", "node_modules/prettier/bin/prettier.cjs", "--write", "--log-level", "warn", "{file}"] }
@@ -20,8 +20,8 @@
         "fallback": ["node", "node_modules/eslint/bin/eslint.js", "--no-warn-ignored", "{file}"]
       }
     ],
-    "start": { "run": "npm run dev", "port": 5173, "health": "http://localhost:5173/" },
-    "audit": "npm audit --omit=dev"
+    "start": { "run": "pnpm run dev", "port": 5173, "health": "http://localhost:5173/" },
+    "audit": "pnpm audit --prod"
   },
   "forbidden": [
     {

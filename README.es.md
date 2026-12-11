@@ -101,6 +101,10 @@ Ejecútalo en un contenedor o VM descartable, con un clon limpio, un token de gr
 ese repositorio y protección de rama en la rama base. Detalle en el
 [README en inglés](README.md#unattended-mode).
 
+## Gestores de paquetes
+
+Los proyectos nuevos de JavaScript/TypeScript usan pnpm por defecto (versión exacta en `packageManager` y `pnpm-lock.yaml` versionado). La adopción conserva el gestor y el lockfile existentes salvo aprobación de una migración. CI y los checks locales usan los mismos comandos.
+
 ## Instalación
 
 Requisitos: Claude Code, Node.js ≥ 18 (hooks) y git. Opcionales: `gh`, Docker.

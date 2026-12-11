@@ -7,7 +7,7 @@
 - Config in `vite.config.ts > test` (`environment: "jsdom"`, `setupFiles`, `restoreMocks`,
   `env.VITE_API_URL` dummy). Setup in `src/test/setup.ts` (`@testing-library/jest-dom/vitest`,
   `cleanup`).
-- Run once: `npm run test -- --run` (CI and `/engineering-squad:verify`).
+- Run once: `pnpm run test --run` (CI and `/engineering-squad:verify`).
 - Test files next to the code: `<file>.test.ts(x)`. Shared helpers (`renderWithProviders`,
   DTO builders) in `src/test/`.
 

@@ -9,7 +9,7 @@ confirm APIs against the versions pinned in the project's `package.json`.
 ```
 <path>/                         component folder from .claude/engineering-squad.json (default backend/)
 ├── .nvmrc                      Node LTS major (also engines.node in package.json)
-├── package.json / package-lock.json
+├── package.json / pnpm-lock.yaml
 ├── tsconfig.json               type-check src + test (noEmit)
 ├── tsconfig.build.json         build src → dist
 ├── eslint.config.mjs  .prettierrc.json  .dependency-cruiser.cjs
@@ -53,7 +53,7 @@ api ──► application ──► core ◄── infrastructure
 imports `test`, core imports only `zod` (no framework, driver, `node:fs`/`node:http`…),
 application never imports api/infrastructure or `fastify`/`pg`/`kysely`/`jose`/`argon2`/`pino`,
 infrastructure never imports api/application/`fastify`, api never imports infrastructure (except
-`container.ts`) nor `pg`/`kysely`. A violation fails `npm run lint:deps` and CI. Never weaken a
+`container.ts`) nor `pg`/`kysely`. A violation fails `pnpm run lint:deps` and CI. Never weaken a
 rule to make a change pass; move the code to the right layer instead.
 
 ## Core: DTOs, interfaces, errors

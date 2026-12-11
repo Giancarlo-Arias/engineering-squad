@@ -95,6 +95,10 @@ It works with **any language**. Stack packs add deep, opinionated rules for Pyth
 
 Every hook also writes to the local [metrics](#metrics).
 
+## Package managers
+
+New JavaScript/TypeScript projects use pnpm by default (pin the version in `packageManager` and commit `pnpm-lock.yaml`). Adoption preserves an existing project's package manager and lockfile unless migration is approved. CI and local checks use the same commands.
+
 ## Install
 
 Requirements: Claude Code, Node.js ≥ 18 (hooks), git. Optional: `gh`, Docker.

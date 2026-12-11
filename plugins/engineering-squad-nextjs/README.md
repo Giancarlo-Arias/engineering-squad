@@ -14,7 +14,7 @@ Run /engineering-squad:adopt in an existing project or adopt new for a new proje
 - Optional deployment only, never performed by an agent.
 
 ## Setup contract
-Default npm lockfile and compatible Node pinned in .nvmrc. The adoption skill adapts to existing scripts/package manager and must install missing tooling only with approval. Template package scripts are examples, not an instruction to overwrite existing project files. Install compatible versions of TypeScript, ESLint, eslint-config-next, Vitest, Testing Library, vite-tsconfig-paths and @vitejs/plugin-react, Prettier, eslint-config-prettier and dependency-cruiser as needed. eslint_d is optional. Configure test files, layer paths and runner before enabling checks. Enable server-only and standalone Docker output only when appropriate.
+New projects use pnpm: commit `pnpm-lock.yaml`, pin the exact pnpm version in `packageManager`, and pin compatible Node in `.nvmrc`. Preserve existing npm/Yarn/Bun projects unless migration is approved. The adoption skill adapts to existing scripts/package manager and must install missing tooling only with approval. Template package scripts are examples, not an instruction to overwrite existing project files. Install compatible versions of TypeScript, ESLint, eslint-config-next, Vitest, Testing Library, vite-tsconfig-paths and @vitejs/plugin-react, Prettier, eslint-config-prettier and dependency-cruiser as needed. eslint_d is optional. Configure test files, layer paths and runner before enabling checks. Enable server-only and standalone Docker output only when appropriate.
 
 ## Commands
 - /engineering-squad-nextjs:feature-nextjs

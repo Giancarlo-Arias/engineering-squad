@@ -17,7 +17,7 @@ exception wins.
 - **Stack:** React (current major, 19.x) + TypeScript `strict` + Vite + Tailwind CSS v4
   (CSS-first) + react-router (v7 line, data/library mode: `createBrowserRouter` +
   `RouterProvider`, imports from `react-router`) + axios + `@tanstack/react-table`. Package
-  manager: **npm** with a committed `package-lock.json` (no pnpm/yarn/bun).
+  manager: **pnpm** with a committed `pnpm-lock.yaml` and exact `packageManager` version. Preserve existing projects' package manager and lockfile unless migration is approved.
 - **Versions:** the ones pinned in `package.json` and `.nvmrc` rule. Before using an API you are
   not sure about (React, react-router, Tailwind v4, Vitest), check the pinned version and its
   docs through Context7; do not assume APIs from another major.
@@ -148,19 +148,19 @@ meta }` in camelCase; validation errors are HTTP 400 with `errors: { field: [mes
 
 | Purpose | Command |
 |---|---|
-| Install | `npm ci` |
-| Build + type-check | `npm run build` → `tsc -b && vite build` |
-| Lint + format check | `npm run lint` → `eslint . && prettier --check .` |
-| Tests | `npm run test -- --run` (script `test` = `vitest`) |
+| Install | `pnpm install --frozen-lockfile` |
+| Build + type-check | `pnpm run build` → `tsc -b && vite build` |
+| Lint + format check | `pnpm run lint` → `eslint . && prettier --check .` |
+| Tests | `pnpm run test --run` (script `test` = `vitest`) |
 | Format (hook, per file) | `node node_modules/prettier/bin/prettier.cjs --write <file>` |
 | Lint (hook, per file) | `eslint_d` (dev dependency; keeps ESLint loaded, ~0.2 s instead of ~5 s per file), fallback `node node_modules/eslint/bin/eslint.js` |
-| Dev server | `npm run dev` → http://localhost:5173 |
-| Audit | `npm audit --omit=dev` |
+| Dev server | `pnpm run dev` → http://localhost:5173 |
+| Audit | `pnpm audit --prod` |
 
 ESLint flat config: `typescript-eslint` (strict + stylistic), `react-hooks` (recommended,
 `exhaustive-deps` as error), `react-refresh`, `jsx-a11y`, `eslint-config-prettier`, plus the layer
 rules. Prettier owns formatting; never disable a lint rule inline to pass. New dependencies only
-with confirmation (`npm install` changes the lockfile: commit both files).
+with confirmation (`pnpm install` changes the lockfile: commit both files).
 
 ## 9. Files in this skill
 

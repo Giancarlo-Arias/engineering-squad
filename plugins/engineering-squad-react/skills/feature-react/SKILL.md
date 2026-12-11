@@ -42,8 +42,8 @@ Wait for the user's OK (or changes) before implementing.
 
 - The agent implements in the order types → endpoints → service → hook → components → page →
   route/navigation → tests.
-- Run every `checks[].run` of the component (default `npm run build`, `npm run lint`,
-  `npm run test -- --run`) from the component path and fix failures. Report real results.
+- Run every `checks[].run` of the component (default `pnpm run build`, `pnpm run lint`,
+  `pnpm run test --run`) from the component path and fix failures. Report real results.
 
 ## 4. Review
 

@@ -8,27 +8,27 @@
     "next.config.ts"
   ],
   "component": {
-    "setup": "npm ci",
+    "setup": "pnpm install --frozen-lockfile",
     "checks": [
       {
         "name": "types",
-        "run": "npm run typecheck"
+        "run": "pnpm run typecheck"
       },
       {
         "name": "lint",
-        "run": "npm run lint"
+        "run": "pnpm run lint"
       },
       {
         "name": "layers",
-        "run": "npm run layers"
+        "run": "pnpm run layers"
       },
       {
         "name": "test",
-        "run": "npm run test -- --run"
+        "run": "pnpm run test --run"
       },
       {
         "name": "build",
-        "run": "npm run build"
+        "run": "pnpm run build"
       }
     ],
     "format": [
@@ -62,11 +62,11 @@
       }
     ],
     "start": {
-      "run": "npm run dev",
+      "run": "pnpm run dev",
       "port": 3000,
       "health": "http://localhost:3000/"
     },
-    "audit": "npm audit --omit=dev"
+    "audit": "pnpm audit --prod"
   },
   "forbidden": [
     {

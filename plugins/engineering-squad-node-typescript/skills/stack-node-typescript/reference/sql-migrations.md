@@ -10,7 +10,7 @@ Read before writing any `.sql` file. The scripts folder is the one the project p
   the user which file to run and against which environment, and wait.
 - If the profile declares a migration tool (node-pg-migrate, Kysely migrator, Flyway,
   Sqitch…), follow its file format and naming, but the rule above still applies: Claude only
-  writes the files. Never add a `migrate` step to `npm start`, the Dockerfile `CMD` or a
+  writes the files. Never add a `migrate` step to `pnpm start`, the Dockerfile `CMD` or a
   platform pre-deploy command unless the profile declares it.
 - Never DML against a connection or schema the profile marks as read-only.
 

@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "engineering-squad-node-typescript",
   "displayName": "Engineering Squad — Node.js + TypeScript backend",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Stack pack for engineering-squad: Node.js LTS + TypeScript strict backend on Fastify, 4 layers enforced by dependency-cruiser, Zod at the edge, hand-written SQL with pg (or Kysely), jose JWT, pino, Vitest. Adds the backend-node agent, the stack standard, CI/Docker templates and a feature scaffolder.",
   "author": {
     "name": "Giancarlo Arias"

@@ -32,15 +32,17 @@ This standard applies only to components explicitly identified as nextjs. If ano
 - CI mirrors component.json. Adapt commands for existing package managers/workspaces, keep lockfile installation immutable, and run all actual checks. Never substitute a passing placeholder script.
 
 ## 6. Tooling
+New projects use pnpm with an exact `packageManager` version and committed `pnpm-lock.yaml`. Preserve the existing package manager and lockfile during adoption unless migration is explicitly approved.
+
 | Purpose | Default command |
 |---|---|
-| Setup | npm ci |
-| types | npm run typecheck |
-| lint | npm run lint |
-| layers | npm run layers |
-| test | npm run test -- --run |
-| build | npm run build |
-| Audit | npm audit --omit=dev |
+| Setup | pnpm install --frozen-lockfile |
+| types | pnpm run typecheck |
+| lint | pnpm run lint |
+| layers | pnpm run layers |
+| test | pnpm run test --run |
+| build | pnpm run build |
+| Audit | pnpm audit --prod |
 
 Use Prettier and ESLint CLI with project config. Format/lint hooks are single-file only; keep slow checks in verify/CI. Use ESLint directly, not next lint on versions where it was removed.
 

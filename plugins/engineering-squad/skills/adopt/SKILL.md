@@ -48,6 +48,7 @@ Templates live in `${CLAUDE_SKILL_DIR}/templates/`. The configuration format is 
   "Files" section). Start from its `component` block, set `name`, `path`, `stack`, `agent`, and
   **adapt the commands to what the project really has** (scripts in package.json, wrapper vs
   global tool, solution path). Add the pack's `forbidden` and `protectedPaths`.
+- For JavaScript/TypeScript components (Node.js, React, Next.js and React Native/Expo), pnpm is the default for new projects. Pin the exact compatible version in `package.json` via `packageManager` and commit `pnpm-lock.yaml`. For existing projects, detect the declared package manager, owning lockfile and workspace root; preserve them unless the user explicitly approves migration. Never generate a second lockfile, install tools, or replace an existing package manager silently. If manifests or lockfiles do not exist, mark checks as pending instead of inventing passing scripts. Match all setup, check, start and audit commands, CI cache and deployment templates to the selected manager; for workspaces install at the lockfile root and run component-scoped checks.
 - For `nextjs` and `react-native`, inspect the lockfile, package manager, router/SDK and workspace
   layout. Propose missing scripts, test/lint/layer config and dependencies from the pack templates
   at a checkpoint before running checks. Preserve existing tooling and update both config and
@@ -75,7 +76,7 @@ Propose, show and write after OK (adapting placeholders to the profile):
 - `.github/workflows/ci.yml`: start from `templates/github/ci.header.yml`, then append one job per
   component: the pack's `templates/ci-job.yml` (from its stack skill) with placeholders filled,
   or for `generic` a job built from `setup` + `checks`. Follow `engineering-squad:standard-github`.
-  For npm alternatives/workspaces, adapt install, cache lockfile location and working directories to
+  For existing non-pnpm projects and workspaces, adapt install, package-manager setup, cache lockfile location and working directories to
   the real package manager and root, keeping the configured checks identical. Do not require EAS
   credentials or signed native builds for the default React Native CI; offer device/native checks
   separately when explicitly requested.

@@ -1,7 +1,7 @@
 # Testing — Vitest
 
-Read before writing tests. Command: `npm run test -- --run` (CI and `/engineering-squad:verify`);
-`npm run test` alone starts watch mode for local work.
+Read before writing tests. Command: `pnpm run test --run` (CI and `/engineering-squad:verify`);
+`pnpm run test` alone starts watch mode for local work.
 
 ## Layout and naming
 

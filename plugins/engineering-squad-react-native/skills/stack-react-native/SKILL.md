@@ -32,17 +32,19 @@ This standard applies only to components explicitly identified as react-native. 
 - CI mirrors component.json. Adapt commands for existing package managers/workspaces, keep lockfile installation immutable, and run all actual checks. Never substitute a passing placeholder script.
 
 ## 6. Tooling
+New projects use pnpm with an exact `packageManager` version and committed `pnpm-lock.yaml`. Preserve the existing package manager and lockfile during adoption unless migration is explicitly approved. Check the installed Expo SDK's pnpm/Metro requirements and use a supported node linker; adapt only if needed.
+
 | Purpose | Default command |
 |---|---|
-| Setup | npm ci |
-| types | npm run typecheck |
-| lint | npm run lint |
-| layers | npm run layers |
-| doctor | npm run doctor |
-| test | npm run test -- --runInBand |
-| bundle-android | npm run bundle:android |
-| bundle-ios | npm run bundle:ios |
-| Audit | npm audit --omit=dev |
+| Setup | pnpm install --frozen-lockfile |
+| types | pnpm run typecheck |
+| lint | pnpm run lint |
+| layers | pnpm run layers |
+| doctor | pnpm run doctor |
+| test | pnpm run test --runInBand |
+| bundle-android | pnpm run bundle:android |
+| bundle-ios | pnpm run bundle:ios |
+| Audit | pnpm audit --prod |
 
 Use Prettier and ESLint CLI with project config. Format/lint hooks are single-file only; keep slow checks in verify/CI. Expo Doctor is a pinned development dependency in the default template; do not fetch latest unpinned tools in CI.
 
